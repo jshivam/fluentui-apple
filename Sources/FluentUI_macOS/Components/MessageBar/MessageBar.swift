@@ -33,11 +33,23 @@ public struct MessageBar: View, TokenizedControlView {
 		.padding([.horizontal], GlobalTokens.spacing(.size120))
 		.frame(height: GlobalTokens.spacing(.size280))
 		.background(tokenSet[.backgroundColor].color)
+		.onAppear(perform: configuration.onAppear)
 	}
 
 	@ViewBuilder
 	private var leadingImage: some View {
-		Image(systemName: "exclamationmark.triangle")
+		if let image = configuration.leadingImage {
+			let accessibilityLabel = configuration.leadingImageAccessibilityLabel
+			Image(nsImage: image)
+				.renderingMode(image.isTemplate ? .template : .original)
+				.resizable()
+				.scaledToFit()
+				.frame(width: GlobalTokens.icon(.size160), height: GlobalTokens.icon(.size160))
+				.accessibilityLabel(accessibilityLabel ?? "")
+				.accessibilityHidden(accessibilityLabel == nil)
+		} else {
+			Image(systemName: "exclamationmark.triangle")
+		}
 	}
 
 	@ViewBuilder

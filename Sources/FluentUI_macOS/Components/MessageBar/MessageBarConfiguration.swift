@@ -3,7 +3,7 @@
 //  Licensed under the MIT License.
 //
 
-import Foundation
+import AppKit
 
 /// Configuration struct to populate the `MessageBarView` structure.
 public struct MessageBarConfiguration {
@@ -83,16 +83,26 @@ public struct MessageBarConfiguration {
 	///   - title: The primary title of the message bar.
 	///   - message: Additional information to be portrayed in the message bar.
 	///   - actionButtonConfiguration: Describes the action buttons in the message bar. Optional.
+	///   - leadingImage: Shown in place of the warning triangle, 16 points square; a template image takes the message bar's text color.
+	///     Optional.
+	///   - leadingImageAccessibilityLabel: What VoiceOver reads for `leadingImage`; without one, VoiceOver skips the image. Optional.
+	///   - onAppear: Called on the main thread when the message bar's row appears in its stack, each time it's shown. Optional.
 	public init(
 		title: String,
 		message: String,
 		actionButtonConfiguration: ActionButtonConfiguration? = nil,
+		leadingImage: NSImage? = nil,
+		leadingImageAccessibilityLabel: String? = nil,
+		onAppear: (() -> Void)? = nil,
 		hasCloseButton: Bool,
 		onCloseCallback: @escaping () -> Void
 	) {
 		self.title = title
 		self.message = message
 		self.actionButtonConfiguration = actionButtonConfiguration
+		self.leadingImage = leadingImage
+		self.leadingImageAccessibilityLabel = leadingImageAccessibilityLabel
+		self.onAppear = onAppear
 		self.hasCloseButton = hasCloseButton
 		self.onCloseCallback = onCloseCallback
 	}
@@ -100,6 +110,9 @@ public struct MessageBarConfiguration {
 	let title: String
 	let message: String
 	let actionButtonConfiguration: ActionButtonConfiguration?
+	let leadingImage: NSImage?
+	let leadingImageAccessibilityLabel: String?
+	let onAppear: (() -> Void)?
 	let hasCloseButton: Bool
 
 	let onCloseCallback: () -> Void
