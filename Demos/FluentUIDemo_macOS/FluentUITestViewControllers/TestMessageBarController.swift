@@ -11,10 +11,12 @@ import SwiftUI
 class TestMessageBarController: NSViewController {
 	private let stackingView = MessageBarStackHostingView()
 	private let customIconBarID: Int = 3
+	private let customIconToggleButton: NSButton = NSButton(checkboxWithTitle: "Show bar with a custom icon", target: nil, action: nil)
 	private let appearanceLabel: NSTextField = NSTextField(labelWithString: "")
 	private var customIconBarAppearanceCount: Int = 0 {
 		didSet {
-			appearanceLabel.stringValue = "Bar with a custom icon appeared \(customIconBarAppearanceCount) times"
+			let times = customIconBarAppearanceCount == 1 ? "time" : "times"
+			appearanceLabel.stringValue = "Bar with a custom icon appeared \(customIconBarAppearanceCount) \(times)"
 		}
 	}
 
@@ -71,16 +73,16 @@ class TestMessageBarController: NSViewController {
 		customIconConfiguration.onAppear = { [weak self] in
 			self?.customIconBarAppearanceCount += 1
 		}
+		customIconConfiguration.onClose = { [weak self] in
+			self?.customIconToggleButton.state = .off
+			self?.setCustomIconBarShown(false)
+		}
 		stackingView.addBar(barID: customIconBarID, configuration: customIconConfiguration)
 		stackingView.showBar(barID: customIconBarID)
 		stackingView.updateLayout()
 
-		let customIconToggleButton = NSButton(
-			title: "Show bar with a custom icon",
-			target: self,
-			action: #selector(toggleCustomIconBar(_:))
-		)
-		customIconToggleButton.setButtonType(.switch)
+		customIconToggleButton.target = self
+		customIconToggleButton.action = #selector(toggleCustomIconBar(_:))
 		customIconToggleButton.state = .on
 		customIconToggleButton.translatesAutoresizingMaskIntoConstraints = false
 		view.addSubview(customIconToggleButton)
@@ -99,7 +101,11 @@ class TestMessageBarController: NSViewController {
 	}
 
 	@objc private func toggleCustomIconBar(_ sender: NSButton) {
-		if sender.state == .on {
+		setCustomIconBarShown(sender.state == .on)
+	}
+
+	private func setCustomIconBarShown(_ isShown: Bool) {
+		if isShown {
 			stackingView.showBar(barID: customIconBarID)
 		} else {
 			stackingView.hideBar(barID: customIconBarID)
