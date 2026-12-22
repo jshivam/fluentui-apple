@@ -33,7 +33,6 @@ public struct MessageBar: View, TokenizedControlView {
 		.padding([.horizontal], GlobalTokens.spacing(.size120))
 		.frame(height: GlobalTokens.spacing(.size280))
 		.background(tokenSet[.backgroundColor].color)
-		.onAppear(perform: configuration.onAppear)
 	}
 
 	@ViewBuilder

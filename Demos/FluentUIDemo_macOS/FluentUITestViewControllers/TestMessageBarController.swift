@@ -12,13 +12,6 @@ class TestMessageBarController: NSViewController {
 	private let stackingView = MessageBarStackHostingView()
 	private let customIconBarID: Int = 3
 	private let customIconToggleButton: NSButton = NSButton(checkboxWithTitle: "Show bar with a custom icon", target: nil, action: nil)
-	private let appearanceLabel: NSTextField = NSTextField(labelWithString: "")
-	private var customIconBarAppearanceCount: Int = 0 {
-		didSet {
-			let times = customIconBarAppearanceCount == 1 ? "time" : "times"
-			appearanceLabel.stringValue = "Bar with a custom icon appeared \(customIconBarAppearanceCount) \(times)"
-		}
-	}
 
 	override func viewDidLoad() {
 		stackingView.translatesAutoresizingMaskIntoConstraints = false
@@ -63,16 +56,13 @@ class TestMessageBarController: NSViewController {
 			stackingView.showBar(barID: ii)
 		}
 
-		// A bar with its own icon in place of the warning triangle, which counts its appearances.
+		// A bar with its own icon in place of the warning triangle.
 		let customIconConfiguration = MessageBarConfigurationObject()
 		customIconConfiguration.title = "Custom Icon"
 		customIconConfiguration.message = "This message bar shows its own icon in place of the warning triangle."
 		customIconConfiguration.hasCloseButton = true
 		customIconConfiguration.leadingImage = NSImage(systemSymbolName: "star.fill", accessibilityDescription: nil)
 		customIconConfiguration.leadingImageAccessibilityLabel = "Star"
-		customIconConfiguration.onAppear = { [weak self] in
-			self?.customIconBarAppearanceCount += 1
-		}
 		customIconConfiguration.onClose = { [weak self] in
 			self?.customIconToggleButton.state = .off
 			self?.setCustomIconBarShown(false)
@@ -86,13 +76,9 @@ class TestMessageBarController: NSViewController {
 		customIconToggleButton.state = .on
 		customIconToggleButton.translatesAutoresizingMaskIntoConstraints = false
 		view.addSubview(customIconToggleButton)
-		appearanceLabel.translatesAutoresizingMaskIntoConstraints = false
-		view.addSubview(appearanceLabel)
 		view.addConstraints([
 			customIconToggleButton.leadingAnchor.constraint(equalTo: toggleButton.leadingAnchor),
-			customIconToggleButton.topAnchor.constraint(equalTo: toggleButton.bottomAnchor, constant: 8),
-			appearanceLabel.leadingAnchor.constraint(equalTo: toggleButton.leadingAnchor),
-			appearanceLabel.topAnchor.constraint(equalTo: customIconToggleButton.bottomAnchor, constant: 8)
+			customIconToggleButton.topAnchor.constraint(equalTo: toggleButton.bottomAnchor, constant: 8)
 		])
 	}
 
