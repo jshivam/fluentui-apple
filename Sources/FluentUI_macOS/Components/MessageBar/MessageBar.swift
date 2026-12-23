@@ -40,7 +40,6 @@ public struct MessageBar: View, TokenizedControlView {
 		if let image = configuration.leadingImage {
 			let accessibilityLabel = configuration.leadingImageAccessibilityLabel
 			image
-				.frame(width: GlobalTokens.icon(.size160), height: GlobalTokens.icon(.size160))
 				.accessibilityLabel(accessibilityLabel ?? "")
 				.accessibilityHidden(accessibilityLabel == nil)
 		} else {
