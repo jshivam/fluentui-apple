@@ -16,7 +16,8 @@ public class MessageBarConfigurationObject: NSObject {
 	@objc public var hasCloseButton: Bool = true
 	@objc public var onClose: (() -> Void)?
 	@objc public var onAction: ((Int) -> Void)?
-	/// Shown in place of the warning triangle; a template image takes the message bar's text color. Optional.
+	/// Shown in place of the warning triangle, at its own size, which should be 16 × 16 points; a template image takes the message bar's
+	/// text color. Optional.
 	@objc public var leadingImage: NSImage?
 	/// What VoiceOver reads for `leadingImage`; without one, VoiceOver skips the image. Optional.
 	@objc public var leadingImageAccessibilityLabel: String?
@@ -90,7 +91,7 @@ public final class MessageBarStackHostingView: ControlHostingView {
 			title: configuration.title,
 			message: configuration.message,
 			actionButtonConfiguration: actionButtonConfiguration,
-			leadingImage: configuration.leadingImage,
+			leadingImage: configuration.leadingImage.map { Image(nsImage: $0).renderingMode($0.isTemplate ? .template : .original) },
 			leadingImageAccessibilityLabel: configuration.leadingImageAccessibilityLabel,
 			hasCloseButton: configuration.hasCloseButton,
 			onCloseCallback: configuration.onClose ?? {}

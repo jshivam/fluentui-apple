@@ -3,7 +3,7 @@
 //  Licensed under the MIT License.
 //
 
-import AppKit
+import SwiftUI
 
 /// Configuration struct to populate the `MessageBarView` structure.
 public struct MessageBarConfiguration {
@@ -83,14 +83,14 @@ public struct MessageBarConfiguration {
 	///   - title: The primary title of the message bar.
 	///   - message: Additional information to be portrayed in the message bar.
 	///   - actionButtonConfiguration: Describes the action buttons in the message bar. Optional.
-	///   - leadingImage: Shown in place of the warning triangle, 16 points square; a template image takes the message bar's text color.
-	///     Optional.
+	///   - leadingImage: Shown in place of the warning triangle, at its own size, which should be 16 × 16 points. With the template
+	///     rendering mode, it takes the message bar's text color. Optional.
 	///   - leadingImageAccessibilityLabel: What VoiceOver reads for `leadingImage`; without one, VoiceOver skips the image. Optional.
 	public init(
 		title: String,
 		message: String,
 		actionButtonConfiguration: ActionButtonConfiguration? = nil,
-		leadingImage: NSImage? = nil,
+		leadingImage: Image? = nil,
 		leadingImageAccessibilityLabel: String? = nil,
 		hasCloseButton: Bool,
 		onCloseCallback: @escaping () -> Void
@@ -107,7 +107,7 @@ public struct MessageBarConfiguration {
 	let title: String
 	let message: String
 	let actionButtonConfiguration: ActionButtonConfiguration?
-	let leadingImage: NSImage?
+	let leadingImage: Image?
 	let leadingImageAccessibilityLabel: String?
 	let hasCloseButton: Bool
 

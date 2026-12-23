@@ -61,7 +61,9 @@ class TestMessageBarController: NSViewController {
 		customIconConfiguration.title = "Custom Icon"
 		customIconConfiguration.message = "This message bar shows its own icon in place of the warning triangle."
 		customIconConfiguration.hasCloseButton = true
-		customIconConfiguration.leadingImage = NSImage(systemSymbolName: "star.fill", accessibilityDescription: nil)
+		// The image is drawn at its own size: a 12-point symbol fits the 16 × 16 point slot.
+		customIconConfiguration.leadingImage = NSImage(systemSymbolName: "star.fill", accessibilityDescription: nil)?
+			.withSymbolConfiguration(NSImage.SymbolConfiguration(pointSize: 12, weight: .regular))
 		customIconConfiguration.leadingImageAccessibilityLabel = "Star"
 		customIconConfiguration.onClose = { [weak self] in
 			self?.customIconToggleButton.state = .off
