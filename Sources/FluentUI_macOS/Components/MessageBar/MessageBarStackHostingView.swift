@@ -16,8 +16,7 @@ public class MessageBarConfigurationObject: NSObject {
 	@objc public var hasCloseButton: Bool = true
 	@objc public var onClose: (() -> Void)?
 	@objc public var onAction: ((Int) -> Void)?
-	/// Shown in place of the warning triangle, at its own size, which should be 16 × 16 points. With the template rendering mode, it takes
-	/// the message bar's text color. Swift only, so Objective-C hosts set it from Swift. Optional.
+	/// Shown in place of the warning triangle, at its own size (16 × 16 points).
 	public var leadingImage: Image?
 	/// What VoiceOver reads for `leadingImage`; without one, VoiceOver skips the image. Optional.
 	@objc public var leadingImageAccessibilityLabel: String?
